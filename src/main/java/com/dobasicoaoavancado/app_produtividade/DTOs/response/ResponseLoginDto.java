@@ -1,4 +1,4 @@
 package com.dobasicoaoavancado.app_produtividade.DTOs.response;
 
-public record ResponseLoginDto(String name, String historico) {
+public record ResponseLoginDto(Long id, String email, String senha) {
 }

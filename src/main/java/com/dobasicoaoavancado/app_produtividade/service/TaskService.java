@@ -2,8 +2,8 @@ package com.dobasicoaoavancado.app_produtividade.service;
 
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.ChamarTaskDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateTaskDto;
-import com.dobasicoaoavancado.app_produtividade.DTOs.request.UpdateRequestTaskDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseTaskDto;
+import com.dobasicoaoavancado.app_produtividade.DTOs.response.UpdateResponseTaskDto;
 import com.dobasicoaoavancado.app_produtividade.exceptions.TaskNotFoundException;
 import com.dobasicoaoavancado.app_produtividade.model.Task;
 import com.dobasicoaoavancado.app_produtividade.model.enums.StatusTask;
@@ -38,11 +38,11 @@ public class TaskService {
     }
 
     public ResponseTaskDto procurarTask(ChamarTaskDto dto) {
-         Task task = taskRepository.findById(dto.id()).orElseThrow(() -> new TaskNotFoundException("Task não autorizada"));
+         Task task = taskRepository.findById(dto.id()).orElseThrow(() -> new TaskNotFoundException("Task não existe"));
 
-        task.setId(dto.id());
-        task.setTitulo(dto.titulo());
-        task.setStatus(StatusTask.INICIAR);
+         if(!task.getId().equals(dto.id())){
+             throw new TaskNotFoundException("Task não existe");
+         }
 
          return new ResponseTaskDto(
                  task.getId(),
@@ -52,7 +52,7 @@ public class TaskService {
     }
 
 
-    public UpdateRequestTaskDto alterarTask(UpdateRequestTaskDto dto){
+    public UpdateResponseTaskDto alterarTask(UpdateResponseTaskDto dto){
         Task task = taskRepository.findByTask(dto.name()).orElseThrow(() -> new TaskNotFoundException
                 ("Esta task, não existe para alterar"));
 
@@ -61,7 +61,8 @@ public class TaskService {
 
         taskRepository.save(task);
 
-        return new UpdateRequestTaskDto(
+        return new UpdateResponseTaskDto(
+                task.getId(),
                 task.getStatus(),
                 task.getTitulo()
              );

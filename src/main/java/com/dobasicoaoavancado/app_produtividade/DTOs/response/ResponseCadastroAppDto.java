@@ -1,4 +1,8 @@
 package com.dobasicoaoavancado.app_produtividade.DTOs.response;
 
-public record ResponseCadastroAppDto(String email) {
+import com.dobasicoaoavancado.app_produtividade.model.enums.StatusTask;
+
+import java.util.List;
+
+public record ResponseCadastroAppDto(List user, List tasks) {
 }

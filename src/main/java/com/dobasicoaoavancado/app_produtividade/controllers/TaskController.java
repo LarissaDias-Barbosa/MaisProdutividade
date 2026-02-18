@@ -2,8 +2,8 @@ package com.dobasicoaoavancado.app_produtividade.controllers;
 
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.ChamarTaskDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateTaskDto;
-import com.dobasicoaoavancado.app_produtividade.DTOs.request.UpdateRequestTaskDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseTaskDto;
+import com.dobasicoaoavancado.app_produtividade.DTOs.response.UpdateResponseTaskDto;
 import com.dobasicoaoavancado.app_produtividade.service.TaskService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,22 +26,14 @@ public class TaskController {
     }
 
     @GetMapping("task{id}")
-    public ResponseEntity<String> procurarTask(@RequestParam ChamarTaskDto dto) {
-        try {
-            taskService.procurarTask(dto);
-            return ResponseEntity.status(HttpStatus.OK).body("Task encontrada com sucesso");
-        } catch(Exception e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Já existe uma task com este nome");
-        }
+    public ResponseEntity<ResponseTaskDto> procurarTask(@RequestParam ChamarTaskDto dto) {
+       ResponseTaskDto taskDto = taskService.procurarTask(dto);
+       return ResponseEntity.status(HttpStatus.OK).body(taskDto);
     }
 
     @PutMapping
-    public ResponseEntity<?> alterarTask(@RequestBody UpdateRequestTaskDto dto){
-        try{
-            taskService.alterarTask(dto);
-            return ResponseEntity.status(HttpStatus.OK).body("Task, alterada com sucesso");
-        } catch(Exception e){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Esta task, não existe para altarar");
-        }
+    public ResponseEntity<UpdateResponseTaskDto> alterarTask(@RequestBody UpdateResponseTaskDto dto) {
+        UpdateResponseTaskDto responseDto = taskService.alterarTask(dto);
+        return ResponseEntity.status(HttpStatus.OK).body(responseDto);
     }
 }
