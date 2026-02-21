@@ -1,4 +1,7 @@
 package com.dobasicoaoavancado.app_produtividade.DTOs.request;
 
-public record CreateTaskDto(String titulo, String priority) {
+import com.dobasicoaoavancado.app_produtividade.model.enums.StatusPriority;
+import com.dobasicoaoavancado.app_produtividade.model.enums.StatusTask;
+
+public record CreateTaskDto(String taskTitulo, StatusTask status, StatusPriority statusPriority) {
 }

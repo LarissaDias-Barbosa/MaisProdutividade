@@ -6,6 +6,7 @@ import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseTaskDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.UpdateResponseTaskDto;
 import com.dobasicoaoavancado.app_produtividade.exceptions.TaskNotFoundException;
 import com.dobasicoaoavancado.app_produtividade.model.Task;
+import com.dobasicoaoavancado.app_produtividade.model.enums.StatusPriority;
 import com.dobasicoaoavancado.app_produtividade.model.enums.StatusTask;
 import com.dobasicoaoavancado.app_produtividade.repositories.TaskRepository;
 import org.springframework.stereotype.Service;
@@ -20,51 +21,54 @@ public class TaskService {
     }
 
     public ResponseTaskDto criarTask(CreateTaskDto dto) {
-       if(taskRepository.findByTask(dto.titulo()).isPresent()){
+       if(taskRepository.findByTaskTitulo(dto.taskTitulo()).isEmpty()){
            throw new RuntimeException();
        }
 
         Task task = new Task();
-        task.setTitulo(dto.titulo());
-        task.setPriority(dto.priority());
+        task.setTaskTitulo(dto.taskTitulo());
+        task.setStatus(StatusTask.INICIAR);
+        task.setStatusPriority(StatusPriority.ALTA);
 
         taskRepository.save(task);
 
         return new ResponseTaskDto(
                 task.getId(),
-                task.getTitulo(),
-                task.getStatus()
+                task.getTaskTitulo(),
+                task.getStatus(),
+                task.getStatusPriority()
         );
     }
 
     public ResponseTaskDto procurarTask(ChamarTaskDto dto) {
          Task task = taskRepository.findById(dto.id()).orElseThrow(() -> new TaskNotFoundException("Task não existe"));
 
-         if(!task.getId().equals(dto.id())){
-             throw new TaskNotFoundException("Task não existe");
-         }
+         task.setTaskTitulo(dto.taskTitulo());
+         task.setStatus(StatusTask.EM_ANDAMENTO);
+         task.setStatusPriority(StatusPriority.BAIXA);
 
          return new ResponseTaskDto(
                  task.getId(),
-                 task.getTitulo(),
-                 task.getStatus()
+                 task.getTaskTitulo(),
+                 task.getStatus(),
+                 task.getStatusPriority()
          );
     }
 
 
     public UpdateResponseTaskDto alterarTask(UpdateResponseTaskDto dto){
-        Task task = taskRepository.findByTask(dto.name()).orElseThrow(() -> new TaskNotFoundException
+        Task task = taskRepository.findById(dto.id()).orElseThrow(() -> new TaskNotFoundException
                 ("Esta task, não existe para alterar"));
 
         task.setStatus(StatusTask.EM_ANDAMENTO);
-        task.setTitulo(dto.name());
+        task.setTaskTitulo(dto.titulo());
 
         taskRepository.save(task);
 
         return new UpdateResponseTaskDto(
                 task.getId(),
                 task.getStatus(),
-                task.getTitulo()
+                task.getTaskTitulo()
              );
     }
 }

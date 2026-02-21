@@ -1,20 +1,18 @@
 package com.dobasicoaoavancado.app_produtividade.model;
 
+import com.dobasicoaoavancado.app_produtividade.model.enums.PacotesPlanos;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "user")
-public class User {
+@Table(name = "users")
+public class Users {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column
-    private String user;
 
     @Column
     private String email;
@@ -25,7 +23,10 @@ public class User {
     @Column
     private String prazo;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy= "user", cascade = CascadeType.ALL ) //Relação um para muitos, um usuário pode ter várias atrefas
+    @Enumerated(EnumType.STRING)
+    private PacotesPlanos planos;
+
+    @OneToMany(fetch = FetchType.LAZY, mappedBy= "users", cascade = CascadeType.ALL ) //Relação um para muitos, um usuário pode ter várias atrefas
     private List<Task> tasks = new ArrayList<>();
 
 
@@ -35,14 +36,6 @@ public class User {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getUser() {
-        return user;
-    }
-
-    public void setUser(String user) {
-        this.user = user;
     }
 
     public String getEmail() {
@@ -67,6 +60,14 @@ public class User {
 
     public void setPrazo(String prazo) {
         this.prazo = prazo;
+    }
+
+    public PacotesPlanos getPlanos() {
+        return planos;
+    }
+
+    public void setPlanos(PacotesPlanos planos) {
+        this.planos = planos;
     }
 
     public List<Task> getTasks() {

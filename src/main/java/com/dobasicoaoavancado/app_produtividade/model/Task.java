@@ -1,10 +1,8 @@
 package com.dobasicoaoavancado.app_produtividade.model;
 
+import com.dobasicoaoavancado.app_produtividade.model.enums.StatusPriority;
 import com.dobasicoaoavancado.app_produtividade.model.enums.StatusTask;
 import jakarta.persistence.*;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "task")
@@ -15,17 +13,21 @@ public class Task {
     private Long id;
 
     @Column
-    private String priority;
-
-    @Column
-    private String titulo;
+    private String taskTitulo;
 
     @Enumerated(EnumType.STRING)
     private StatusTask status;
 
+    @Enumerated(EnumType.STRING)
+    private StatusPriority statusPriority;
+
     @ManyToOne //Muitos para um, relação muitas tarefas podem estar relacionadas a uma pessoa
     @JoinColumn(name= "user_id") //Faz junção com outra tabela, 'user_id'
-    private User user;
+    private Users user;
+
+    @ManyToOne
+    @JoinColumn(name= "workspace_id")
+    private Workspace workspace;
 
     public Long getId() {
         return id;
@@ -35,20 +37,28 @@ public class Task {
         this.id = id;
     }
 
-    public String getPriority() {
-        return priority;
+    public StatusPriority getStatusPriority() {
+        return statusPriority;
     }
 
-    public void setPriority(String priority) {
-        this.priority = priority;
+    public void setStatusPriority(StatusPriority statusPriority) {
+        this.statusPriority = statusPriority;
     }
 
-    public String getTitulo() {
-        return titulo;
+    public Workspace getWorkspace() {
+        return workspace;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void setWorkspace(Workspace workspace) {
+        this.workspace = workspace;
+    }
+
+    public String getTaskTitulo() {
+        return taskTitulo;
+    }
+
+    public void setTaskTitulo(String taskTitulo) {
+        this.taskTitulo = taskTitulo;
     }
 
     public StatusTask getStatus() {
@@ -59,11 +69,11 @@ public class Task {
         this.status = status;
     }
 
-    public User getUser() {
+    public Users getUser() {
         return user;
     }
 
-    public void setUser(User user) {
+    public void setUser(Users user) {
         this.user = user;
     }
 }

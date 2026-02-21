@@ -2,7 +2,7 @@ package com.dobasicoaoavancado.app_produtividade.service;
 
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateWorkspaceDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseWorkspaceDto;
-import com.dobasicoaoavancado.app_produtividade.model.User;
+import com.dobasicoaoavancado.app_produtividade.model.Users;
 import com.dobasicoaoavancado.app_produtividade.model.Workspace;
 import com.dobasicoaoavancado.app_produtividade.repositories.WorkspaceRepository;
 import org.springframework.stereotype.Service;
@@ -18,7 +18,7 @@ public class WorkspaceService {
         this.repository = repository;
     }
 
-    public ResponseWorkspaceDto criarWorkspace(User user, CreateWorkspaceDto dto){
+    public ResponseWorkspaceDto criarWorkspace(Users user, CreateWorkspaceDto dto){
         Workspace workspace = new Workspace();
         workspace.setName(dto.name());
         workspace.setOwner(user);
