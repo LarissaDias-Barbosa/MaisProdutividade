@@ -23,7 +23,7 @@ public class Task {
 
     @ManyToOne //Muitos para um, relação muitas tarefas podem estar relacionadas a uma pessoa
     @JoinColumn(name= "user_id") //Faz junção com outra tabela, 'user_id'
-    private Users user;
+    private User user;
 
     @ManyToOne
     @JoinColumn(name= "workspace_id")
@@ -69,11 +69,11 @@ public class Task {
         this.status = status;
     }
 
-    public Users getUser() {
+    public User getUser() {
         return user;
     }
 
-    public void setUser(Users user) {
+    public void setUser(User user) {
         this.user = user;
     }
 }

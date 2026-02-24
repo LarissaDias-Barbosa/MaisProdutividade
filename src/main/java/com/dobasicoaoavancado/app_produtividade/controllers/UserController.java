@@ -2,7 +2,7 @@ package com.dobasicoaoavancado.app_produtividade.controllers;
 
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateLoginDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseLoginDto;
-import com.dobasicoaoavancado.app_produtividade.model.Users;
+import com.dobasicoaoavancado.app_produtividade.model.User;
 import com.dobasicoaoavancado.app_produtividade.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,8 +25,8 @@ public class UserController {
     }
 
     @PostMapping("task/buscar")
-    public ResponseEntity<Users> buscarPorId(@PathVariable Long id){
-        Users user = userService.buscarPorId(id);
+    public ResponseEntity<User> buscarPorId(@PathVariable Long id){
+        User user = userService.buscarPorId(id);
         return ResponseEntity.status(HttpStatus.OK).body(user);
     }
 }

@@ -2,7 +2,7 @@ package com.dobasicoaoavancado.app_produtividade.controllers;
 
 import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateWorkspaceDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseWorkspaceDto;
-import com.dobasicoaoavancado.app_produtividade.model.Users;
+import com.dobasicoaoavancado.app_produtividade.model.User;
 import com.dobasicoaoavancado.app_produtividade.service.UserService;
 import com.dobasicoaoavancado.app_produtividade.service.WorkspaceService;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +22,7 @@ public class WorkspaceController {
 
     @PostMapping
     public ResponseWorkspaceDto criarWorkspace(@RequestBody CreateWorkspaceDto dto, @RequestParam Long userId ){
-        Users user = userService.buscarPorId(userId);
+        User user = userService.buscarPorId(userId);
        return workspaceService.criarWorkspace(user, dto);
     }
 }

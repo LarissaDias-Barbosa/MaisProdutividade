@@ -17,7 +17,7 @@ public class Workspace {
     private String name;
 
     @ManyToOne
-    private Users owner;
+    private User owner;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "workspace")
     private List<Task> tasks;
@@ -41,11 +41,11 @@ public class Workspace {
         this.name = name;
     }
 
-    public Users getOwner() {
+    public User getOwner() {
         return owner;
     }
 
-    public void setOwner(Users owner) {
+    public void setOwner(User owner) {
         this.owner = owner;
     }
 

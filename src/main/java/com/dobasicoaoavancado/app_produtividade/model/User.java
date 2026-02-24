@@ -8,7 +8,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "users")
-public class Users {
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,13 +20,10 @@ public class Users {
     @Column
     private String senha;
 
-    @Column
-    private String prazo;
-
     @Enumerated(EnumType.STRING)
     private PacotesPlanos planos;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy= "users", cascade = CascadeType.ALL ) //Relação um para muitos, um usuário pode ter várias atrefas
+    @OneToMany(fetch = FetchType.LAZY, mappedBy= "user", cascade = CascadeType.ALL ) //Relação um para muitos, um usuário pode ter várias atrefas
     private List<Task> tasks = new ArrayList<>();
 
 
@@ -54,14 +51,6 @@ public class Users {
         this.senha = senha;
     }
 
-    public String getPrazo() {
-        return prazo;
-    }
-
-    public void setPrazo(String prazo) {
-        this.prazo = prazo;
-    }
-
     public PacotesPlanos getPlanos() {
         return planos;
     }
@@ -76,5 +65,8 @@ public class Users {
 
     public void setTasks(List<Task> tasks) {
         this.tasks = tasks;
+    }
+
+    public void setPacotesPlanos(PacotesPlanos planos) {
     }
 }

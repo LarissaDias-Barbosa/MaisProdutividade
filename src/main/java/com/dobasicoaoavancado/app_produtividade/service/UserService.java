@@ -5,7 +5,7 @@ import com.dobasicoaoavancado.app_produtividade.DTOs.request.CreateLoginDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseCadastroAppDto;
 import com.dobasicoaoavancado.app_produtividade.DTOs.response.ResponseLoginDto;
 import com.dobasicoaoavancado.app_produtividade.exceptions.UserNotFoundException;
-import com.dobasicoaoavancado.app_produtividade.model.Users;
+import com.dobasicoaoavancado.app_produtividade.model.User;
 import com.dobasicoaoavancado.app_produtividade.repositories.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -24,12 +24,12 @@ public class UserService {
            throw new UserNotFoundException("Este usuário já possui cadastro");
        }
 
-               Users user = new Users();
+               User user = new User();
                user.setEmail(dto.email());
                user.setSenha(dto.senha());
                user.setPacotesPlanos(dto.planos());
 
-        Users user = userRepository.save(user);
+        User users = userRepository.save(user);
 
         return new CreateCadastroAppDto(
                 user.getEmail(),
@@ -40,7 +40,7 @@ public class UserService {
 
     public CreateLoginDto fazerLogin(ResponseLoginDto dto) {
 
-        Users user = userRepository.findByEmail(dto.email()).orElseThrow(() -> new UserNotFoundException("Login inválido"));
+        User user = userRepository.findByEmail(dto.email()).orElseThrow(() -> new UserNotFoundException("Login inválido"));
 
         user.setEmail(dto.email());
         user.setSenha(dto.senha());
@@ -51,7 +51,7 @@ public class UserService {
         );
     }
 
-    public Users buscarPorId(Long userId) {
+    public User buscarPorId(Long userId) {
 
         return userRepository.findById(userId).orElseThrow(()  //Busca no repository, se o usuário existe, se não lança exceção
                 -> new UserNotFoundException("Usuário não encontrado"));
