@@ -25,13 +25,13 @@ public class TaskController {
         return ResponseEntity.status(HttpStatus.CREATED).body(newTask);
     }
 
-    @GetMapping("task{id}")
+    @GetMapping("task/{id}")
     public ResponseEntity<ResponseTaskDto> procurarTask(@RequestParam ChamarTaskDto dto) {
        ResponseTaskDto taskDto = taskService.procurarTask(dto);
        return ResponseEntity.status(HttpStatus.OK).body(taskDto);
     }
 
-    @PutMapping
+    @PutMapping("task/{id}")
     public ResponseEntity<UpdateResponseTaskDto> alterarTask(@RequestBody UpdateResponseTaskDto dto) {
         UpdateResponseTaskDto responseDto = taskService.alterarTask(dto);
         return ResponseEntity.status(HttpStatus.OK).body(responseDto);
